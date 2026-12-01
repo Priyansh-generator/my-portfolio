@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Priyansh Khanbalkar | BSc Computer Science Student</title>
+  <meta name="description" content="Portfolio of Priyansh Khanbalkar, a BSc Computer Science student looking for a software development or IT internship.">
+  <meta name="theme-color" content="#f3ece0">
+
+  <!-- Fonts: if you want zero external requests, delete these three lines.
+       The CSS has system-font fallbacks, so the site still works. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav__brand" href="#top">Priyansh Khanbalkar</a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#learning">Learning</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="hero__greeting">Hi, I'm</p>
+        <h1 class="hero__title" id="hero-title">Priyansh Khanbalkar</h1>
+        <p class="hero__tagline">I write code, break things in a test environment, and learn how they work.</p>
+        <p class="hero__intro">
+          BSc Computer Science student at St. Xavier's College, Ahmedabad. I'm looking for a
+          software development or IT internship where I can build real things and learn from a team.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects">View projects</a>
+          <a class="btn btn--ghost" href="#contact">Contact me</a>
+        </div>
+      </div>
+
+      <!-- Profile photo: replace the placeholder with your image.
+           1) Save a square photo as assets/images/profile.jpg
+           2) Replace the <div class="photo__placeholder"> with:
+              <img src="assets/images/profile.jpg" alt="Portrait of Priyansh Khanbalkar" width="320" height="320"> -->
+      <figure class="photo">
+        <div class="photo__placeholder" role="img" aria-label="Profile photo placeholder">PK</div>
+      </figure>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title" id="about-title">About me</h2>
+        <div class="prose">
+          <p>I'm a Computer Science student in my fifth semester. I enjoy turning an idea into something that runs, and I'm learning web development alongside my coursework.</p>
+          <p>I'm interested in cloud computing and cybersecurity, and I want to understand how software is built, deployed and kept safe.</p>
+          <p><!-- TODO: add one or two sentences in your own voice, such as what got you into programming. --></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title" id="skills-title">Technical skills</h2>
+        <div class="grid grid--4">
+          <article class="card">
+            <h3 class="card__title">Programming languages</h3>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Java</li>
+              <li>PHP</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Web development</h3>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Databases</h3>
+            <ul class="tags">
+              <li>SQL</li>
+              <li>MySQL</li>
+              <li>Oracle</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Tools and technologies</h3>
+            <!-- TODO: add the tools you actually use (editor, version control, etc.). -->
+            <p class="placeholder">Add the tools you use.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title" id="projects-title">Projects</h2>
+
+        <div class="grid grid--3">
+          <!-- REUSABLE PROJECT CARD
+               Copy this whole <article> for each new project and replace the text.
+               When a project is real, delete the "card--placeholder" class and add
+               the real repository and demo URLs to the links. -->
+          <article class="card card--project card--placeholder">
+            <h3 class="card__title">Project name</h3>
+            <p class="card__text">Describe what the project does, who it is for and what you learned building it.</p>
+            <ul class="tags" aria-label="Technologies used">
+              <li>Technology</li>
+              <li>Technology</li>
+            </ul>
+            <div class="card__links">
+              <a href="#" aria-disabled="true">GitHub repository</a>
+              <a href="#" aria-disabled="true">Live demo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section section--alt" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <h2 class="section__title" id="education-title">Education</h2>
+        <article class="card card--wide">
+          <h3 class="card__title">BSc Computer Science</h3>
+          <p class="card__meta">St. Xavier's College (Autonomous), Ahmedabad. Gujarat University.</p>
+          <dl class="facts">
+            <div><dt>Current semester</dt><dd>V</dd></div>
+            <div><dt>Expected graduation</dt><dd>2027</dd></div>
+            <div><dt>CGPA</dt><dd>7.5 / 10</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="section" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+        <h2 class="section__title" id="achievements-title">Achievements</h2>
+        <div class="grid grid--3">
+          <article class="card card--placeholder">
+            <h3 class="card__title">Hackathons</h3>
+            <p class="placeholder">Add hackathons you took part in and your role.</p>
+          </article>
+          <article class="card card--placeholder">
+            <h3 class="card__title">Certifications</h3>
+            <p class="placeholder">Add certifications you have completed.</p>
+          </article>
+          <article class="card card--placeholder">
+            <h3 class="card__title">Academic</h3>
+            <p class="placeholder">Add academic awards or recognition.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CURRENTLY LEARNING ============ -->
+    <section class="section section--alt" id="learning" aria-labelledby="learning-title">
+      <div class="container">
+        <h2 class="section__title" id="learning-title">Currently learning</h2>
+        <ul class="learning">
+          <li class="learning__item">Cloud computing</li>
+          <li class="learning__item">Cybersecurity</li>
+          <li class="learning__item">Python</li>
+          <li class="learning__item">JavaScript</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title" id="contact-title">Contact</h2>
+        <p class="prose">I'm open to internship opportunities. The quickest way to reach me is email.</p>
+        <ul class="contact-list">
+          <!-- TODO: replace the three placeholder URLs below with your real ones. -->
+          <li><a href="mailto:your.email@example.com">your.email@example.com</a></li>
+          <li><a href="https://www.linkedin.com/in/your-profile" rel="noopener" target="_blank">LinkedIn</a></li>
+          <li><a href="https://github.com/your-username" rel="noopener" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year">2026</span> Priyansh Khanbalkar</p>
+      <ul class="footer__links">
+        <li><a href="https://www.linkedin.com/in/your-profile" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/your-username" rel="noopener" target="_blank">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

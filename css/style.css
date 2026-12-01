@@ -1,0 +1,416 @@
+/* =========================================================
+   TABLE OF CONTENTS
+   1. Design tokens (CSS variables)
+   2. Reset and base
+   3. Layout helpers
+   4. Navigation
+   5. Hero
+   6. Sections, cards, tags
+   7. Section-specific styles
+   8. Footer
+   9. Responsive rules
+   10. Reduced motion
+   ========================================================= */
+
+
+/* 1. DESIGN TOKENS
+   Change a value here and it updates everywhere. */
+:root {
+  /* Colors: oat background with a terracotta accent */
+  --color-bg: #f3ece0;          /* page background (oat) */
+  --color-bg-translucent: rgba(243, 236, 224, 0.92); /* header, same as bg but see-through */
+  --color-bg-alt: #ebe1cf;      /* slightly darker oat: used for alternating bands and the footer */
+  --color-surface: #fbf7ef;     /* cards */
+  --color-line: #ddd2bf;        /* borders and dividers */
+  --color-line-strong: #cdbfa5; /* borders on the darker bands */
+  --color-text: #221c17;        /* main text */
+  --color-muted: #665b4e;       /* secondary text */
+  --color-accent: #a8482a;      /* the one accent color: terracotta */
+  --color-accent-soft: rgba(168, 72, 42, 0.08); /* faint accent tint for hover */
+  --color-accent-ink: #ffffff;  /* text on top of the accent */
+
+  /* Typography */
+  --font-heading: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --text-sm: 0.9rem;
+  --text-base: 1.05rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.6rem, 3vw, 2.1rem);
+  --text-hero: clamp(2.6rem, 7vw, 4.75rem);
+
+  /* Spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  /* Misc */
+  --radius: 10px;
+  --header-height: 4rem;
+  --content-width: 68rem;
+  --transition: 180ms ease;
+}
+
+
+/* 2. RESET AND BASE */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* Keeps section headings clear of the fixed header after a jump */
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  line-height: 1.15;
+}
+
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Visible keyboard focus for everyone who navigates with Tab */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+
+/* 3. LAYOUT HELPERS */
+.container {
+  width: min(100% - 2.5rem, var(--content-width));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: var(--space-2);
+  z-index: 200;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-radius: var(--radius);
+}
+.skip-link:focus { top: var(--space-1); }
+
+.grid { display: grid; gap: var(--space-3); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+
+
+/* 4. NAVIGATION */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: var(--color-bg-translucent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+/* script.js adds this class once the page is scrolled */
+.site-header.is-scrolled { border-bottom-color: var(--color-line); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.nav__brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+
+.nav__menu {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.nav__menu a {
+  padding-block: 0.4rem;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+.nav__menu a:hover,
+.nav__menu a.is-active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Hamburger button: hidden on desktop, shown on small screens */
+.nav__toggle {
+  display: none;
+  padding: 0.6rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.nav__toggle-bar {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  margin-block: 5px;
+  background: var(--color-text);
+  transition: transform var(--transition), opacity var(--transition);
+}
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(2) { opacity: 0; }
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* 5. HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 100vh;
+  padding-top: calc(var(--header-height) + var(--space-4));
+  padding-bottom: var(--space-5);
+}
+
+.hero__greeting {
+  margin-bottom: var(--space-1);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.hero__title {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero__tagline {
+  max-width: 28ch;
+  margin-top: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-muted);
+  line-height: 1.3;
+}
+
+.hero__intro {
+  max-width: 55ch;
+  margin-top: var(--space-3);
+  color: var(--color-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* The one load animation on the page: the hero text fades in once. */
+.hero__text { animation: hero-in 600ms ease both; }
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Profile photo */
+.photo { margin: 0; justify-self: center; }
+.photo img,
+.photo__placeholder {
+  width: min(20rem, 70vw);
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-line);
+  object-fit: cover;
+}
+.photo__placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  color: var(--color-line);
+  font-family: var(--font-heading);
+  font-size: 5rem;
+  font-weight: 700;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--ghost { color: var(--color-accent); }
+.btn--ghost:hover { background: var(--color-accent-soft); }
+
+
+/* 6. SECTIONS, CARDS, TAGS */
+.section { padding-block: var(--space-6) var(--space-4); }
+
+.section__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+/* Darker band: add class "section--alt" to a section to alternate the background.
+   Padding is equal top and bottom so the band looks balanced. */
+.section--alt {
+  padding-block: var(--space-6);
+  background: var(--color-bg-alt);
+  border-block: 1px solid var(--color-line);
+}
+.section--alt .card { border-color: var(--color-line-strong); }
+.section--alt .card:hover { border-color: var(--color-accent); }
+.section--alt .tags li { border-color: var(--color-line-strong); }
+
+.prose { max-width: 62ch; color: var(--color-muted); }
+.prose p + p { margin-top: var(--space-2); }
+.prose p:empty { display: none; }
+
+.card {
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), transform var(--transition);
+}
+.card:hover { border-color: var(--color-accent); transform: translateY(-3px); }
+
+/* Cards that still hold placeholder content look unfinished on purpose */
+.card--placeholder { border-style: dashed; }
+
+.card__title { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+.card__text { color: var(--color-muted); margin-bottom: var(--space-2); }
+.card__meta { color: var(--color-muted); }
+
+.placeholder { color: var(--color-muted); font-size: var(--text-sm); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+}
+
+
+/* 7. SECTION-SPECIFIC STYLES */
+.card--project .tags { margin-bottom: var(--space-3); }
+.card__links { display: flex; gap: var(--space-3); font-size: var(--text-sm); font-weight: 600; }
+.card__links a { color: var(--color-accent); }
+.card__links a:hover { text-decoration: underline; }
+.card__links a[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+
+.card--wide { max-width: 40rem; }
+.card--wide:hover { transform: none; }
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+}
+.facts dt { color: var(--color-muted); font-size: var(--text-sm); }
+.facts dd { margin: 0; font-family: var(--font-heading); font-size: var(--text-lg); font-weight: 700; }
+
+.learning { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.learning__item {
+  padding: 0.75rem 1.25rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.contact-list { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-3); }
+.contact-list a { color: var(--color-accent); font-weight: 600; }
+.contact-list a:hover { text-decoration: underline; }
+
+
+/* 8. FOOTER */
+.site-footer {
+  margin-top: var(--space-6);
+  padding-block: var(--space-3);
+  background: var(--color-bg-alt);
+  border-top: 1px solid var(--color-line-strong);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+.footer__links { display: flex; gap: var(--space-3); }
+.footer__links a:hover { color: var(--color-text); }
+
+
+/* 9. RESPONSIVE RULES */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: var(--space-4);
+  }
+  .photo { order: -1; justify-self: start; }
+  .photo img, .photo__placeholder { width: 10rem; font-size: 3rem; }
+
+  .nav__toggle { display: block; }
+
+  /* The menu becomes a dropdown panel under the header */
+  .nav__menu {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-1) 1.25rem var(--space-2);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    display: none;
+  }
+  .nav__menu.is-open { display: flex; }
+  .nav__menu a { display: block; padding: 0.75rem 0; border-bottom: 0; }
+}
+
+
+/* 10. REDUCED MOTION
+   Respect people who turn off animations in their system settings. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
