@@ -7,7 +7,7 @@ My developer portfolio, built with plain HTML, CSS and JavaScript (no frameworks
 1. Open the `my-portfolio` folder in VS Code.
 2. Install the "Live Server" extension, right-click `index.html` and choose "Open with Live Server".
    Or double-click `index.html` to open it in a browser.
-
+   
 ## Project Structure
 personal-portfolio/
 │
