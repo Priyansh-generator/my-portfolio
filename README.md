@@ -8,16 +8,24 @@ My developer portfolio, built with plain HTML, CSS and JavaScript (no frameworks
 2. Install the "Live Server" extension, right-click `index.html` and choose "Open with Live Server".
    Or double-click `index.html` to open it in a browser.
 
-## Structure
-
+## Project Structure
 personal-portfolio/
-├── index.html        page content (semantic HTML)
-├── css/style.css     design tokens, layout and styling
-├── js/script.js      mobile menu, active nav link, footer year
-├── assets/
-│   ├── images/       put profile.jpg and project screenshots here
-│   └── icons/        put icons here
-└── README.md
+│
+├── index.html
+├── README.md
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── script.js
+│
+└── assets/
+    ├── images/
+    │   ├── profile.jpg
+    │   └── projects/
+    │
+    └── icons/
 
 
 ## Still to fill in
