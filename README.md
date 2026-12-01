@@ -10,16 +10,12 @@ My developer portfolio, built with plain HTML, CSS and JavaScript (no frameworks
    
 ## Project Structure
 personal-portfolio/
-│
 ├── index.html
 ├── README.md
-│
 ├── css/
 │   └── style.css
-│
 ├── js/
 │   └── script.js
-│
 └── assets/
     ├── images/
     │   ├── profile.jpg
