@@ -18,7 +18,6 @@
 :root {
   /* Colors: oat background with a terracotta accent */
   --color-bg: #f3ece0;          /* page background (oat) */
-  --color-bg-translucent: rgba(243, 236, 224, 0.92); /* header, same as bg but see-through */
   --color-bg-alt: #ebe1cf;      /* slightly darker oat: used for alternating bands and the footer */
   --color-surface: #fbf7ef;     /* cards */
   --color-line: #ddd2bf;        /* borders and dividers */
@@ -28,6 +27,13 @@
   --color-accent: #a8482a;      /* the one accent color: terracotta */
   --color-accent-soft: rgba(168, 72, 42, 0.08); /* faint accent tint for hover */
   --color-accent-ink: #ffffff;  /* text on top of the accent */
+
+  /* Dark "ink" colours: used for the header, the Contact band and the footer */
+  --color-ink: #221c17;
+  --color-ink-line: #3b3129;
+  --color-ink-text: #f3ece0;
+  --color-ink-muted: #c9bda7;
+  --color-accent-on-dark: #e8956f; /* lighter terracotta that stays readable on ink */
 
   /* Typography */
   --font-heading: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -93,6 +99,11 @@ a { color: inherit; text-decoration: none; }
 }
 
 
+.site-header :focus-visible,
+.section--ink :focus-visible,
+.site-footer :focus-visible { outline-color: var(--color-accent-on-dark); }
+
+
 /* 3. LAYOUT HELPERS */
 .container {
   width: min(100% - 2.5rem, var(--content-width));
@@ -131,13 +142,12 @@ a { color: inherit; text-decoration: none; }
   inset: 0 0 auto 0;
   z-index: 100;
   height: var(--header-height);
-  background: var(--color-bg-translucent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--transition);
+  background: var(--color-ink);
+  border-bottom: 1px solid var(--color-ink-line);
+  transition: box-shadow var(--transition);
 }
 /* script.js adds this class once the page is scrolled */
-.site-header.is-scrolled { border-bottom-color: var(--color-line); }
+.site-header.is-scrolled { box-shadow: 0 2px 12px rgba(34, 28, 23, 0.25); }
 
 .nav {
   display: flex;
@@ -150,6 +160,7 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: var(--text-lg);
+  color: var(--color-ink-text);
 }
 
 .nav__menu {
@@ -159,15 +170,15 @@ a { color: inherit; text-decoration: none; }
 
 .nav__menu a {
   padding-block: 0.4rem;
-  color: var(--color-muted);
+  color: var(--color-ink-muted);
   font-size: var(--text-sm);
   border-bottom: 2px solid transparent;
   transition: color var(--transition), border-color var(--transition);
 }
 .nav__menu a:hover,
 .nav__menu a.is-active {
-  color: var(--color-text);
-  border-bottom-color: var(--color-accent);
+  color: var(--color-ink-text);
+  border-bottom-color: var(--color-accent-on-dark);
 }
 
 /* Hamburger button: hidden on desktop, shown on small screens */
@@ -183,7 +194,7 @@ a { color: inherit; text-decoration: none; }
   width: 1.5rem;
   height: 2px;
   margin-block: 5px;
-  background: var(--color-text);
+  background: var(--color-ink-text);
   transition: transform var(--transition), opacity var(--transition);
 }
 .nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -236,6 +247,25 @@ a { color: inherit; text-decoration: none; }
   margin-top: var(--space-4);
 }
 
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: var(--space-3);
+  padding: 0.35rem 0.9rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.hero__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
 /* The one load animation on the page: the hero text fades in once. */
 .hero__text { animation: hero-in 600ms ease both; }
 @keyframes hero-in {
@@ -244,7 +274,20 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Profile photo */
-.photo { margin: 0; justify-self: center; }
+.photo {
+  position: relative;
+  margin: 0 1rem 1rem 0;   /* room for the offset frame */
+  justify-self: center;
+}
+/* Terracotta outline sitting slightly behind and below the photo */
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(1rem, 1rem);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+}
 .photo img,
 .photo__placeholder {
   width: min(20rem, 70vw);
@@ -252,6 +295,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: var(--radius);
   border: 1px solid var(--color-line);
   object-fit: cover;
+  position: relative;      /* sits above the frame */
 }
 .photo__placeholder {
   display: grid;
@@ -297,6 +341,15 @@ a { color: inherit; text-decoration: none; }
 .section--alt .card { border-color: var(--color-line-strong); }
 .section--alt .card:hover { border-color: var(--color-accent); }
 .section--alt .tags li { border-color: var(--color-line-strong); }
+
+/* Dark band for the closing Contact section */
+.section--ink {
+  padding-block: var(--space-6);
+  background: var(--color-ink);
+  color: var(--color-ink-text);
+}
+.section--ink .prose { color: var(--color-ink-muted); }
+.section--ink .contact-list a { color: var(--color-accent-on-dark); }
 
 .prose { max-width: 62ch; color: var(--color-muted); }
 .prose p + p { margin-top: var(--space-2); }
@@ -363,16 +416,15 @@ a { color: inherit; text-decoration: none; }
 
 /* 8. FOOTER */
 .site-footer {
-  margin-top: var(--space-6);
   padding-block: var(--space-3);
-  background: var(--color-bg-alt);
-  border-top: 1px solid var(--color-line-strong);
-  color: var(--color-muted);
+  background: var(--color-ink);
+  border-top: 1px solid var(--color-ink-line);
+  color: var(--color-ink-muted);
   font-size: var(--text-sm);
 }
 .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
 .footer__links { display: flex; gap: var(--space-3); }
-.footer__links a:hover { color: var(--color-text); }
+.footer__links a:hover { color: var(--color-ink-text); }
 
 
 /* 9. RESPONSIVE RULES */
@@ -383,6 +435,8 @@ a { color: inherit; text-decoration: none; }
     gap: var(--space-4);
   }
   .photo { order: -1; justify-self: start; }
+  .photo { margin: 0 0.6rem 0.6rem 0; }
+  .photo::before { transform: translate(0.6rem, 0.6rem); }
   .photo img, .photo__placeholder { width: 10rem; font-size: 3rem; }
 
   .nav__toggle { display: block; }
@@ -396,8 +450,8 @@ a { color: inherit; text-decoration: none; }
     flex-direction: column;
     gap: 0;
     padding: var(--space-1) 1.25rem var(--space-2);
-    background: var(--color-bg);
-    border-bottom: 1px solid var(--color-line);
+    background: var(--color-ink);
+    border-bottom: 1px solid var(--color-ink-line);
     display: none;
   }
   .nav__menu.is-open { display: flex; }
